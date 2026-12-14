@@ -8,8 +8,7 @@ Counts the distinct IPv4 addresses in a list (Node.js 22, standard library only)
 
 How it stays fast:
 
-- `main.ts` is a symlink to `main.cjs`. Node.js follows the entry's symlink and loads the real
-  file as plain CommonJS, so it never loads its TypeScript type stripper at start-up.
+- `main.ts` is plain JavaScript with one `require('fs')`: no other module is loaded.
 - It reads the file once into a Buffer and walks its bytes, turning each address into its 32-bit
   number with no string made per line.
 - It counts the numbers in an open-addressing hash table on an `Int32Array` that compares the
